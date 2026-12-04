@@ -1,9 +1,8 @@
 # 🏋️‍♂️ GymManager Pro — Système de Gestion de Salle de Sport
 
-![Python](https://shields.io)
-![MySQL](https://shields.io)
-![Status](https://shields.io)
-![License](https://shields.io)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff)](#)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=fff)](#)
+
 
 > **Application desktop développée en Python et MySQL** pour automatiser la gestion administrative, financière et le contrôle d'accès par empreinte digitale (ou code PIN) d'une salle de sport classique.
 
