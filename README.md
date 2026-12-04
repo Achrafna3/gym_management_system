@@ -94,19 +94,18 @@ Le modèle relationnel repose sur **6 tables principales** :
 
 ### 1. Cloner le dépôt
 ```bash
-git clone https://github.com
-cd gym-manager-pro
+git clone https://github.com/Achrafna3/gym_management_system
+cd gym_management_system
 ```
 
 ### 2. Installer les dépendances Python
 ```bash
-pip install customtkinter mysql-connector-python matplotlib fpdf bcrypt pyfingerprint
+ #######################################
 ```
 
 ### 3. Configurer la Base de Données
 1. Démarrer le serveur **MySQL** (via XAMPP/WAMP ou service local).
-2. Créer une base nommée `gym_db` et importer le fichier `database/schema.sql`.
-3. Renseigner vos identifiants MySQL dans le fichier `config.py`.
+
 
 ### 4. Lancer l'application
 ```bash
@@ -118,21 +117,7 @@ python main.py
 ## 📂 7. Structure du Projet
 
 ```text
-gym-manager-pro/
-├── database/
-│   └── schema.sql          # Script de création des tables MySQL
-├── ui/
-│   ├── login_window.py     # Fenêtre de connexion Admin / Coach
-│   ├── dashboard.py        # Tableau de bord principal et statistiques
-│   └── access_control.py   # Écran de pointage (Empreinte / PIN)
-├── services/
-│   ├── db_connection.py    # Gestion de la connexion MySQL
-│   ├── auth_sensor.py      # Gestion du capteur d'empreinte ou code PIN
-│   └── pdf_generator.py    # Génération des reçus et programmes PDF
-├── config.py               # Paramètres de connexion BDD
-├── main.py                 # Point d'entrée de l'application
-└── README.md               # Documentation du projet
-```
+
 
 ---
 
