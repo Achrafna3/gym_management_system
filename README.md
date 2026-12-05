@@ -99,12 +99,48 @@ cd gym_management_system
 
 ### 2. Installer les dépendances Python
 ```bash
- #######################################
+python -m pip install -r requirment.txt
 ```
 
 ### 3. Configurer la Base de Données
 1. Démarrer le serveur **MySQL** (via XAMPP/WAMP ou service local).
+2. Exécuter `database_prep/blanB_db.sql` pour créer la base `gymdb` et ses tables.
+3. Fournir l'hôte, le nom d'utilisateur et le mot de passe MySQL à `base.connect`
+   dans `main.py`. Ne pas enregistrer un vrai mot de passe dans le dépôt.
 
+### Opérations sur les données
+
+La classe parente `base` dans `model.py` fournit les opérations `insert`, `select`,
+`update` et `delete` pour les tables `formule`, `adherent`, `abonnement`, `paiement`,
+`coach`, `salle`, `cours` et `reserver`. La table `coach` représente le personnel
+sportif défini par le schéma.
+
+```python
+from model import adherent, base
+
+connection = base.connect(
+    host="localhost",
+    user="votre_utilisateur_mysql",
+    password="votre_mot_de_passe",
+)
+try:
+    new_adherent = adherent(
+        None, "Ali", "Sara", "AB123456", None, None, None, "2026-12-05"
+    )
+    new_adherent.insert(connection)
+    recherche = adherent(
+        None, "Ali", None, None, None, None, None, None
+    )
+    adherents = adherent.select(connection, recherche)
+finally:
+    connection.close()
+```
+
+`insert`, `update` et `delete` s'appellent sur un objet enfant. `select` s'appelle sur
+la classe souhaitée, avec un objet de cette classe comme filtre optionnel, et retourne
+des dictionnaires. Les attributs `None` de l'objet filtre sont ignorés. Les méthodes
+`update` et `delete` retournent le nombre de lignes affectées. Les clés primaires sont
+lues depuis le schéma MySQL. Les valeurs envoyées aux requêtes sont paramétrées.
 
 ### 4. Lancer l'application
 ```bash
