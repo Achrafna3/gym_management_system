@@ -1,186 +1,130 @@
-import mysql.connector
-from connection import fill,fillgenedata 
+import modules
+
+db = modules.base()
+connecten = db.connect_to_db()
 
 
+def my_dict():
+    values_keys = {
+        "nom": "give name: ",
+        "prenom": "give prenom: ",
+        "cin": "give cin of new adherent: ",
+        "date_naissance": "give date de naissance: ",
+        "telephone": "give telephone: ",
+        "email": "give email: ",
+        "date_inscription": "give date inscription: "
+    }
+    k = values_keys.keys()
+    k = list(k)
+    # return list
+    v = values_keys.values()
+    v = list(v)
+    return values_keys, k, v
 
-#================================================================================================================
-
-#expermental stage
-def gen():
-   import connection
 
 def add_adherent():
-    pass
+    try:
+        values_keys, k, v = my_dict()
+        addherent_object_list = []
+        for i in range(len(values_keys)):
+            k[i] = input(v[i])
+            addherent_object_list.append(k[i])
+        addherent_object = modules.adherent(*addherent_object_list)
+        addherent_object.insert(connecten)
+    except Exception as e:
+        print("something wrong in add_herent function ,oop call or oop method logic:", e)
 
 
 def update_adherent():
-    pass
+    try:
+        values_keys, k, v = my_dict()
+        cin_target = input("enter cin to filter by: ")
+        inputes = int(input(
+            "what you want to change ? \n\t0: nom \n\t 1:prenome\n\t 2:cin \n\t 3:date_naissance \n\t 4:telephone \n\t 5:email \n\t 6:date_inscription\n=====> "
+        ))
 
-
-def delete_adherent():
-    pass
-
-
-def add_abonnement():
-    pass
-
-
-def add_paiement():
-    pass
-
-
-def manage_cours():
-    pass
-
-
-def manage_coach():
-    pass
-
-
-def manage_salle():
-    pass
-
-
-def manage_formule():
-    pass
-
-
-def reserver_cours():
-    pass
-
-
-def annuler_reservation():
-    pass
-
-
-def add_workout_mongo():
-    pass
-
-
-def add_avis_mongo():
-    pass
-
-
-# --- VIEW & CALCULATE FUNCTIONS ---
-def view_adherent_profile():
-    pass
-
-
-def view_planning_places():
-    pass
-
-
-def view_abonnements_status():
-    pass
-
-
-def calc_revenu_et_solde():
-    pass
-
-
-def calc_stats_cours():
-    pass
-
-
-# ==========================================
-#             MAIN IF / ELSE MENU
-# ==========================================
-def menu():
-        while True:
-            menu = input("Choose mode :\n 0======> connect <====== \n1==> edit\n  2==> view\n  3==> exit\n): ")
-            if menu == "0":
-                connection.con()
-                print("connection done ")
-                menu    
-            if menu == "1":
-                edit = (
-                    input(
-                        "\n--- EDIT MENU ---\n"
-                        "1. Add Adherent\n"
-                        "2. Update Adherent\n"
-                        "3. Delete Adherent\n"
-                        "4. New Abonnement (PL/SQL)\n"
-                        "5. Add Paiement\n"
-                        "6. Manage Cours (Add/Update/Delete)\n"
-                        "7. Manage Coach (Add/Update/Delete)\n"
-
-                        "\t8. Manage Salle (Add/Update/Delete)"
-                        "\t9. Manage Formule (Add/Update/Delete)"
-                        "\t10. Reserver Cours"
-                        "\t11. Annuler Reservation"
-                        "\t12. Add Workout (MongoDB)"
-                        "\t13. Add Avis Cours (MongoDB)"
-                        "\t14. go back"
-                        "\tEnter choice: "
-                    )
-                    
-                )
-
-                if edit == "1":
-                    add_adherent()
-                elif edit == "2":
-                    update_adherent()
-                elif edit == "3":
-                    delete_adherent()
-                elif edit == "4":
-                    add_abonnement()
-                elif edit == "5":
-                    add_paiement()
-                elif edit == "6":
-                    manage_cours()
-                elif edit == "7":
-                    manage_coach()
-                elif edit == "8":
-                    manage_salle()
-                elif edit == "9":
-                    manage_formule()
-                elif edit == "10":
-                    reserver_cours()
-                elif edit == "11":
-                    annuler_reservation()
-                elif edit == "12":
-                    add_workout_mongo()
-                elif edit == "13":
-                    add_avis_mongo()
-                elif edit == "14":
-                           continue
-                    
-                else:
-                    print("Invalid edit choice.")
-
-            elif menu == "2":
-                view = (
-                    input(
-                        "\n--- VIEW & CALCULATE MENU ---\n"
-                        "1. View Adherent Profile & Workouts\n"
-                        "2. View Cours Planning & Remaining Places\n"
-                        "3. View Active / Expired Abonnements\n"
-                        "4. Calculate Revenue & Reste a Payer\n"
-                        "5. Calculate Cours Fill Rate & Ratings\n"
-                        "6. go back\n"
-                        "Enter choice: "
-                    )
-                
-                )
-
-                if view == "1":
-                    view_adherent_profile()
-                elif view == "2":
-                    view_planning_places()
-                elif view == "3":
-                    view_abonnements_status()
-                elif view == "4":
-                    calc_revenu_et_solde()
-                elif view == "5":
-                    calc_stats_cours()
-                elif view == "6":
-                      continue
-                else:
-                    print("Invalid view choice.")
-
-            elif menu == "exit":
-                print("Program closed.")
+        for i in range(7):
+            if inputes == i:
                 break
+            # change only name or full change
+        change_thing = k[i]
+        # this is filter by
+        # also no object nedded
+        new_value = input(f"give new {change_thing}: ")
+        modules.adherent("", "", "", "", "", "", "").update(
+            connecten, change_thing, new_value, "cin", cin_target
+        )
+        print("done seccufuly")
+    except Exception as e:
+        print("somthing wrong in  update_adherent function or method *no object was created here*:", e)
 
-            else:
-                print("Invalid mode. Type 'edit', 'view', or 'exit'.")
+
+def delet_adherent():
+    try:
+        values_keys, k, v = my_dict()
+        inputes_for_delet = input("who you want to delet inter cin id: ")
+        confirm = int(input(" are you sure (1: yes / 0: no): "))
+        # oop delet method no object neded pass cin and say filter by
+        if confirm == 1:
+            modules.adherent("", "", "", "", "", "", "").delit(
+                connecten, "cin", inputes_for_delet
+            )
+            print("done seccufuly")
+    except Exception as e:
+        print("somthing wrong delet_adherent *no object used here*: ", e)
+
+
+def view_adherent():
+    try:
+        choice = int(input("1: show all \t 2: filter by cin/nom/prenom/telephone/date_inscription\n=====> "))
+        helper = modules.adherent("", "", "", "", "", "", "")
+        if choice == 1:
+            helper.view(connecten)
+        elif choice == 2:
+            col = input("filter by (cin / nom / prenom / telephone / date_inscription): ")
+            val = input(f"enter {col}: ")
+            helper.view(connecten, col, val)
+    except Exception as e:
+        print("somthing wrong in view_adherent: ", e)
+
+
+def main_menu(check):
+    titel = "=====>GYM MANAGMENT SYTEM<===="
+    chois_set = [
+        "intializ the db:1",
+        "add adherent:2",
+        "update adherent:3",
+        "delet adherent:4",
+        "view adherent:5",
+        "exit:6"
+    ]
+    print(titel)
+    for i in chois_set:
+        print(i, end="\n")
+    user_chois = int(input("you r chois======>"))
+    if user_chois == 1:
+        demo_creat = int(input("creat database:1 \t start demo:2\n=====> "))
+        if demo_creat == 1:
+            db.generat_demo_frame(connecten, 0)
+        elif demo_creat == 2:
+            db.generat_demo_frame(connecten, 1)
+    elif user_chois == 2:
+        connecten.database = "salle_sport"
+        add_adherent()
+    elif user_chois == 3:
+        connecten.database = "salle_sport"
+        update_adherent()
+    elif user_chois == 4:
+        connecten.database = "salle_sport"
+        delet_adherent()
+    elif user_chois == 5:
+        connecten.database = "salle_sport"
+        view_adherent()
+    elif user_chois == 6:
+        check = 0
+    return check
+
+
+check = True
+while check == True:
+    check = main_menu(check)
