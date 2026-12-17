@@ -1,4 +1,29 @@
 import mysql.connector
+import inspect
+from pathlib import Path
+import datetime
+
+class erurs():
+    def __init__(self,e):
+       self.errur=e
+       self.time=None
+       self.repolocalisation=Path(".reports")
+       self.txterr="report.txt"
+       self.what_func_isCaus=None
+
+    def catcher(self):
+       inspector=inspect.stack()[1]
+       self.what_func_isCaus=inspector.function
+       lign=inspector.lineno
+       self.time=datetime.datetime.now()
+       therounder=f"{self.time} \t the errur whas {self.errur} from function {self.what_func_isCaus} at ligh {lign}\n"
+       self.repolocalisation.mkdir( exist_ok=True)
+       txt=open(self.repolocalisation/self.txterr,"a")
+       txt.write(therounder)
+       txt.close()
+
+    """self.what_func_isCaus=inspect.stack()[1][3]
+       lign=inspect.stack()[1][2]"""
 
 
 class base():
@@ -14,7 +39,8 @@ class base():
             )
             return connecten
         except Exception as e:
-            print("errur run xamp and mack sure port is rigt  ./modul.py:", e)
+            
+            print("CFG-001")
 
     def generat_demo_frame(self, connecten, option):
         cursorr = connecten.cursor()
