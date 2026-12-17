@@ -61,13 +61,9 @@ La gestion manuelle (registres papier, fichiers Excel) entraîne :
 
 * **Langage :** Python 3.x
 * **Base de Données :** MySQL (via XAMPP, WAMP ou MySQL Server)
-* **Interface Graphique (GUI) :** `CustomTkinter` / `Tkinter`
+* **Interface Graphique (GUI) :** `PySide6` / `Tkinter`
 * **Connecteur BDD :** `mysql-connector-python`
-* **Authentification :** `pyfingerprint` (capteur optique USB type R307) ou saisie clavier / lecteur RFID USB
 * **Statistiques :** `matplotlib` (graphiques de revenus et fréquentation)
-* **Export PDF :** `fpdf` ou `reportlab` (reçus et fiches programmes)
-* **Sécurité :** `bcrypt` (chiffrement des mots de passe)
-
 ---
 
 ## 🗄️ 5. Architecture de la Base de Données (MySQL)
